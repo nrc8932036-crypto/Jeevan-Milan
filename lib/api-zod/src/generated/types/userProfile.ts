@@ -8,10 +8,13 @@
 
 export interface UserProfile {
   id: string;
-  firstName: string;
-  lastName: string;
+  /** @nullable */
+  firstName?: string | null;
+  /** @nullable */
+  lastName?: string | null;
   email: string;
-  gender: string;
+  /** @nullable */
+  gender?: string | null;
   /** @nullable */
   dateOfBirth?: string | null;
   /** @nullable */
@@ -23,26 +26,50 @@ export interface UserProfile {
   /** @nullable */
   caste?: string | null;
   /** @nullable */
+  subCaste?: string | null;
+  /** @nullable */
+  gotra?: string | null;
+  /** @nullable */
   city?: string | null;
   /** @nullable */
   state?: string | null;
   /** @nullable */
+  district?: string | null;
+  /** @nullable */
   country?: string | null;
+  /** @nullable */
+  pincode?: string | null;
   /** @nullable */
   height?: string | null;
   /** @nullable */
+  weight?: string | null;
+  /** @nullable */
   education?: string | null;
   /** @nullable */
+  collegeName?: string | null;
+  /** @nullable */
   occupation?: string | null;
+  /** @nullable */
+  companyName?: string | null;
   /** @nullable */
   annualIncome?: string | null;
   /** @nullable */
   maritalStatus?: string | null;
   /** @nullable */
+  motherTongue?: string | null;
+  /** @nullable */
   diet?: string | null;
+  /** @nullable */
+  smoking?: string | null;
+  /** @nullable */
+  drinking?: string | null;
+  /** @nullable */
+  hobbies?: string | null;
   /** @nullable */
   profilePhoto?: string | null;
   isEmailVerified: boolean;
   isPremium?: boolean;
+  registrationStep: number;
+  isProfileComplete: boolean;
   createdAt: string;
 }

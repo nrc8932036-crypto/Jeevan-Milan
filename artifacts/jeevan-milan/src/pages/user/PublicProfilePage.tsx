@@ -50,7 +50,7 @@ export default function PublicProfilePage() {
             <Card className="overflow-hidden border-border">
               <div className="aspect-[4/5] bg-muted relative">
                 {profile.profilePhoto ? (
-                  <img src={profile.profilePhoto} alt={profile.firstName} className="w-full h-full object-cover" />
+                  <img src={profile.profilePhoto} alt={profile.firstName ?? undefined} className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-primary/5 text-primary/30">
                     <Heart className="w-24 h-24" />

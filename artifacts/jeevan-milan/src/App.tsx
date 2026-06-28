@@ -8,7 +8,7 @@ import NotFound from "@/pages/not-found";
 // Import pages
 import LandingPage from "@/pages/LandingPage";
 import LoginPage from "@/pages/auth/LoginPage";
-import RegisterPage from "@/pages/auth/RegisterPage";
+import RegisterWizard from "@/pages/auth/RegisterWizard";
 import ForgotPasswordPage from "@/pages/auth/ForgotPasswordPage";
 import ResetPasswordPage from "@/pages/auth/ResetPasswordPage";
 import VerifyEmailPage from "@/pages/auth/VerifyEmailPage";
@@ -23,16 +23,17 @@ import AdminDashboardPage from "@/pages/admin/AdminDashboardPage";
 
 const queryClient = new QueryClient();
 
-// Protected Route wrapper
 function ProtectedRoute({ component: Component, ...rest }: any) {
   const { isAuthenticated, isLoading } = useAuth();
-  
-  if (isLoading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
-  
-  if (!isAuthenticated) {
-    return <Redirect to="/login" />;
-  }
-  
+
+  if (isLoading) return (
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="animate-pulse text-muted-foreground">Loading…</div>
+    </div>
+  );
+
+  if (!isAuthenticated) return <Redirect to="/login" />;
+
   return <Component {...rest} />;
 }
 
@@ -42,19 +43,19 @@ function Router() {
       {/* Public Routes */}
       <Route path="/" component={LandingPage} />
       <Route path="/login" component={LoginPage} />
-      <Route path="/register" component={RegisterPage} />
+      <Route path="/register" component={RegisterWizard} />
       <Route path="/forgot-password" component={ForgotPasswordPage} />
       <Route path="/reset-password" component={ResetPasswordPage} />
       <Route path="/verify-email" component={VerifyEmailPage} />
       <Route path="/premium" component={PremiumPage} />
       <Route path="/success-stories" component={SuccessStoriesPage} />
-      
+
       {/* Admin Routes */}
       <Route path="/admin/login" component={AdminLoginPage} />
       <Route path="/admin/dashboard">
         {() => <ProtectedRoute component={AdminDashboardPage} />}
       </Route>
-      
+
       {/* Protected User Routes */}
       <Route path="/dashboard">
         {() => <ProtectedRoute component={DashboardPage} />}
@@ -68,7 +69,7 @@ function Router() {
       <Route path="/profile/:id">
         {() => <ProtectedRoute component={PublicProfilePage} />}
       </Route>
-      
+
       <Route component={NotFound} />
     </Switch>
   );

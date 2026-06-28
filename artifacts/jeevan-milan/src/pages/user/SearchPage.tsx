@@ -52,7 +52,7 @@ export default function SearchPage() {
               <Card key={profile.id} className="overflow-hidden hover:shadow-lg transition-shadow border-border">
                 <div className="aspect-square bg-muted relative">
                   {profile.profilePhoto ? (
-                    <img src={profile.profilePhoto} alt={profile.firstName} className="w-full h-full object-cover" />
+                    <img src={profile.profilePhoto} alt={profile.firstName ?? undefined} className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-primary/5 text-primary/30">
                       <Heart className="w-16 h-16" />
@@ -69,7 +69,7 @@ export default function SearchPage() {
                     {profile.firstName} {profile.lastName}
                   </h3>
                   <div className="text-sm text-muted-foreground mb-4">
-                    {profile.age || "Age not specified"} yrs • {profile.height || "Height not specified"} • {profile.religion || "Religion not specified"}
+                    {profile.dateOfBirth ? `${new Date().getFullYear() - new Date(profile.dateOfBirth).getFullYear()}` : "Age N/A"} yrs • {profile.height || "Height N/A"} • {profile.religion || "Religion N/A"}
                   </div>
                   
                   <div className="space-y-2 mb-6 text-sm">

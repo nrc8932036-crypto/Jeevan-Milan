@@ -19,6 +19,7 @@ export * from './loginInput';
 export * from './messageResponse';
 export * from './profileSearchResult';
 export * from './profileUpdate';
+export * from './profileUpdateGender';
 export * from './registerInput';
 export * from './registerInputGender';
 export * from './resetPasswordInput';

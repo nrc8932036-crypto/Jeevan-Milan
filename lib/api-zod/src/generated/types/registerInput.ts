@@ -8,14 +8,12 @@
 import type { RegisterInputGender } from './registerInputGender';
 
 export interface RegisterInput {
-  /** @minLength 2 */
-  firstName: string;
-  /** @minLength 2 */
-  lastName: string;
   email: string;
   /** @minLength 8 */
   password: string;
-  gender: RegisterInputGender;
-  dateOfBirth: Date;
   phone: string;
+  gender: RegisterInputGender;
+  firstName?: string;
+  lastName?: string;
+  dateOfBirth?: string;
 }

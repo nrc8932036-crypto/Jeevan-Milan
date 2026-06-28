@@ -5,22 +5,38 @@
  * Jeevan Milan Matrimonial API
  * OpenAPI spec version: 0.1.0
  */
+import type { ProfileUpdateGender } from './profileUpdateGender';
 
 export interface ProfileUpdate {
   firstName?: string;
   lastName?: string;
+  gender?: ProfileUpdateGender;
+  dateOfBirth?: string;
   phone?: string;
-  bio?: string;
+  height?: string;
+  weight?: string;
+  maritalStatus?: string;
+  motherTongue?: string;
   religion?: string;
   caste?: string;
-  city?: string;
-  state?: string;
-  country?: string;
-  height?: string;
+  subCaste?: string;
+  gotra?: string;
   education?: string;
+  collegeName?: string;
   occupation?: string;
+  companyName?: string;
   annualIncome?: string;
-  maritalStatus?: string;
+  country?: string;
+  state?: string;
+  district?: string;
+  city?: string;
+  pincode?: string;
   diet?: string;
+  smoking?: string;
+  drinking?: string;
+  hobbies?: string;
+  bio?: string;
   profilePhoto?: string;
+  registrationStep?: number;
+  isProfileComplete?: boolean;
 }

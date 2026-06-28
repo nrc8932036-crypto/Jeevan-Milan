@@ -1,0 +1,3 @@
+- [Registration Wizard Architecture](registration-wizard.md) — 7-step wizard at /register; Step 1 creates account (POST /auth/register), Steps 2-7 update via PATCH /users/me with registrationStep; draft saved to localStorage key jm_registration_draft
+- [Photo Upload Pattern](photo-upload.md) — multer at POST /api/users/me/photo; files stored at artifacts/api-server/uploads/; served as static at /api/uploads/*; 5MB limit; react-easy-crop for crop UI
+- [UserProfile nullable fields](nullable-fields.md) — firstName/lastName default to "" in DB (not null); OpenAPI UserProfile has firstName/lastName as nullable; use ?? null or ?? undefined when passing to HTML attributes

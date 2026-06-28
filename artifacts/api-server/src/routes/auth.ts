@@ -2,7 +2,7 @@ import { Router, Request, Response } from "express";
 import bcrypt from "bcryptjs";
 import { db, usersTable, sessionsTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
-import { signToken, verifyToken } from "../lib/jwt.js";
+import { signToken } from "../lib/jwt.js";
 import {
   RegisterUserBody,
   LoginUserBody,
@@ -17,27 +17,40 @@ const router = Router();
 function userToProfile(user: typeof usersTable.$inferSelect) {
   return {
     id: user.id,
-    firstName: user.firstName,
-    lastName: user.lastName,
+    firstName: user.firstName ?? null,
+    lastName: user.lastName ?? null,
     email: user.email,
-    gender: user.gender,
+    gender: user.gender ?? null,
     dateOfBirth: user.dateOfBirth ?? null,
     phone: user.phone ?? null,
     bio: user.bio ?? null,
     religion: user.religion ?? null,
     caste: user.caste ?? null,
+    subCaste: user.subCaste ?? null,
+    gotra: user.gotra ?? null,
     city: user.city ?? null,
     state: user.state ?? null,
+    district: user.district ?? null,
     country: user.country ?? null,
+    pincode: user.pincode ?? null,
     height: user.height ?? null,
+    weight: user.weight ?? null,
     education: user.education ?? null,
+    collegeName: user.collegeName ?? null,
     occupation: user.occupation ?? null,
+    companyName: user.companyName ?? null,
     annualIncome: user.annualIncome ?? null,
     maritalStatus: user.maritalStatus ?? null,
+    motherTongue: user.motherTongue ?? null,
     diet: user.diet ?? null,
+    smoking: user.smoking ?? null,
+    drinking: user.drinking ?? null,
+    hobbies: user.hobbies ?? null,
     profilePhoto: user.profilePhoto ?? null,
     isEmailVerified: user.isEmailVerified,
     isPremium: user.isPremium,
+    registrationStep: user.registrationStep,
+    isProfileComplete: user.isProfileComplete,
     createdAt: user.createdAt.toISOString(),
   };
 }
@@ -50,9 +63,9 @@ router.post("/register", async (req: Request, res: Response) => {
     return;
   }
 
-  const { firstName, lastName, email, password, gender, dateOfBirth, phone } = parsed.data;
+  const { email, password, phone, gender, firstName, lastName, dateOfBirth } = parsed.data;
 
-  const existing = await db.select().from(usersTable).where(eq(usersTable.email, email)).limit(1);
+  const existing = await db.select().from(usersTable).where(eq(usersTable.email, email.toLowerCase())).limit(1);
   if (existing.length > 0) {
     res.status(409).json({ error: "Email already registered" });
     return;
@@ -64,14 +77,16 @@ router.post("/register", async (req: Request, res: Response) => {
   const [user] = await db
     .insert(usersTable)
     .values({
-      firstName,
-      lastName,
+      firstName: firstName || "",
+      lastName: lastName || "",
       email: email.toLowerCase(),
       password: hashedPassword,
       gender: gender as "male" | "female" | "other",
+      phone,
       dateOfBirth: dateOfBirth ?? null,
-      phone: phone ?? null,
       emailVerifyToken: verifyToken,
+      registrationStep: 1,
+      isProfileComplete: false,
     })
     .returning();
 
@@ -107,7 +122,6 @@ router.post("/login", async (req: Request, res: Response) => {
     return;
   }
 
-  // Create session record
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
   const token = signToken({ userId: user.id, isAdmin: user.isAdmin });
 
@@ -148,20 +162,18 @@ router.post("/forgot-password", async (req: Request, res: Response) => {
     .limit(1);
 
   if (!user) {
-    // Don't reveal if email exists
     res.json({ message: "If this email is registered, you will receive a reset link shortly." });
     return;
   }
 
   const resetToken = crypto.randomBytes(32).toString("hex");
-  const resetExpiry = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+  const resetExpiry = new Date(Date.now() + 60 * 60 * 1000);
 
   await db
     .update(usersTable)
     .set({ passwordResetToken: resetToken, passwordResetExpiry: resetExpiry })
     .where(eq(usersTable.id, user.id));
 
-  // In production: send email with reset link containing resetToken
   req.log.info({ email, resetToken }, "Password reset requested");
 
   res.json({ message: "If this email is registered, you will receive a reset link shortly." });
@@ -199,7 +211,6 @@ router.post("/reset-password", async (req: Request, res: Response) => {
     })
     .where(eq(usersTable.id, user.id));
 
-  // Invalidate all sessions
   await db.delete(sessionsTable).where(eq(sessionsTable.userId, user.id));
 
   res.json({ message: "Password reset successfully. Please login with your new password." });

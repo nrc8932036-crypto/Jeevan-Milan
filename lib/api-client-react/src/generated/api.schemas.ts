@@ -27,16 +27,14 @@ export const RegisterInputGender = {
 } as const;
 
 export interface RegisterInput {
-  /** @minLength 2 */
-  firstName: string;
-  /** @minLength 2 */
-  lastName: string;
   email: string;
   /** @minLength 8 */
   password: string;
-  gender: RegisterInputGender;
-  dateOfBirth: string;
   phone: string;
+  gender: RegisterInputGender;
+  firstName?: string;
+  lastName?: string;
+  dateOfBirth?: string;
 }
 
 export interface LoginInput {
@@ -63,31 +61,58 @@ export interface VerifyEmailInput {
   token: string;
 }
 
+export type ProfileUpdateGender = typeof ProfileUpdateGender[keyof typeof ProfileUpdateGender];
+
+
+export const ProfileUpdateGender = {
+  male: 'male',
+  female: 'female',
+  other: 'other',
+} as const;
+
 export interface ProfileUpdate {
   firstName?: string;
   lastName?: string;
+  gender?: ProfileUpdateGender;
+  dateOfBirth?: string;
   phone?: string;
-  bio?: string;
+  height?: string;
+  weight?: string;
+  maritalStatus?: string;
+  motherTongue?: string;
   religion?: string;
   caste?: string;
-  city?: string;
-  state?: string;
-  country?: string;
-  height?: string;
+  subCaste?: string;
+  gotra?: string;
   education?: string;
+  collegeName?: string;
   occupation?: string;
+  companyName?: string;
   annualIncome?: string;
-  maritalStatus?: string;
+  country?: string;
+  state?: string;
+  district?: string;
+  city?: string;
+  pincode?: string;
   diet?: string;
+  smoking?: string;
+  drinking?: string;
+  hobbies?: string;
+  bio?: string;
   profilePhoto?: string;
+  registrationStep?: number;
+  isProfileComplete?: boolean;
 }
 
 export interface UserProfile {
   id: string;
-  firstName: string;
-  lastName: string;
+  /** @nullable */
+  firstName?: string | null;
+  /** @nullable */
+  lastName?: string | null;
   email: string;
-  gender: string;
+  /** @nullable */
+  gender?: string | null;
   /** @nullable */
   dateOfBirth?: string | null;
   /** @nullable */
@@ -99,27 +124,51 @@ export interface UserProfile {
   /** @nullable */
   caste?: string | null;
   /** @nullable */
+  subCaste?: string | null;
+  /** @nullable */
+  gotra?: string | null;
+  /** @nullable */
   city?: string | null;
   /** @nullable */
   state?: string | null;
   /** @nullable */
+  district?: string | null;
+  /** @nullable */
   country?: string | null;
+  /** @nullable */
+  pincode?: string | null;
   /** @nullable */
   height?: string | null;
   /** @nullable */
+  weight?: string | null;
+  /** @nullable */
   education?: string | null;
   /** @nullable */
+  collegeName?: string | null;
+  /** @nullable */
   occupation?: string | null;
+  /** @nullable */
+  companyName?: string | null;
   /** @nullable */
   annualIncome?: string | null;
   /** @nullable */
   maritalStatus?: string | null;
   /** @nullable */
+  motherTongue?: string | null;
+  /** @nullable */
   diet?: string | null;
+  /** @nullable */
+  smoking?: string | null;
+  /** @nullable */
+  drinking?: string | null;
+  /** @nullable */
+  hobbies?: string | null;
   /** @nullable */
   profilePhoto?: string | null;
   isEmailVerified: boolean;
   isPremium?: boolean;
+  registrationStep: number;
+  isProfileComplete: boolean;
   createdAt: string;
 }
 

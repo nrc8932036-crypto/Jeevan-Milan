@@ -34,7 +34,7 @@ paths:
     post:
       operationId: registerUser
       tags: [auth]
-      summary: Register a new user
+      summary: Register a new user (Step 1 of wizard)
       requestBody:
         required: true
         content:
@@ -195,7 +195,7 @@ paths:
     patch:
       operationId: updateMyProfile
       tags: [users]
-      summary: Update current user profile
+      summary: Update current user profile (used by registration wizard steps)
       requestBody:
         required: true
         content:
@@ -380,27 +380,24 @@ components:
 
     RegisterInput:
       type: object
-      required: [firstName, lastName, email, password, gender, dateOfBirth, phone]
+      required: [email, password, phone, gender]
       properties:
-        firstName:
-          type: string
-          minLength: 2
-        lastName:
-          type: string
-          minLength: 2
         email:
           type: string
           format: email
         password:
           type: string
           minLength: 8
+        phone:
+          type: string
         gender:
           type: string
           enum: [male, female, other]
-        dateOfBirth:
+        firstName:
           type: string
-          format: date
-        phone:
+        lastName:
+          type: string
+        dateOfBirth:
           type: string
 
     LoginInput:
@@ -455,49 +452,80 @@ components:
           type: string
         lastName:
           type: string
+        gender:
+          type: string
+          enum: [male, female, other]
+        dateOfBirth:
+          type: string
         phone:
           type: string
-        bio:
+        height:
+          type: string
+        weight:
+          type: string
+        maritalStatus:
+          type: string
+        motherTongue:
           type: string
         religion:
           type: string
         caste:
           type: string
-        city:
+        subCaste:
           type: string
-        state:
-          type: string
-        country:
-          type: string
-        height:
+        gotra:
           type: string
         education:
           type: string
+        collegeName:
+          type: string
         occupation:
+          type: string
+        companyName:
           type: string
         annualIncome:
           type: string
-        maritalStatus:
+        country:
+          type: string
+        state:
+          type: string
+        district:
+          type: string
+        city:
+          type: string
+        pincode:
           type: string
         diet:
           type: string
+        smoking:
+          type: string
+        drinking:
+          type: string
+        hobbies:
+          type: string
+        bio:
+          type: string
         profilePhoto:
           type: string
+        registrationStep:
+          type: integer
+        isProfileComplete:
+          type: boolean
 
     UserProfile:
       type: object
-      required: [id, firstName, lastName, email, gender, isEmailVerified, createdAt]
+      required: [id, email, isEmailVerified, createdAt, registrationStep, isProfileComplete]
       properties:
         id:
           type: string
         firstName:
-          type: string
+          type: ["string", "null"]
         lastName:
-          type: string
+          type: ["string", "null"]
         email:
           type: string
         gender:
-          type: string
+          type: ["string", "null"]
         dateOfBirth:
           type: ["string", "null"]
         phone:
@@ -508,29 +536,55 @@ components:
           type: ["string", "null"]
         caste:
           type: ["string", "null"]
+        subCaste:
+          type: ["string", "null"]
+        gotra:
+          type: ["string", "null"]
         city:
           type: ["string", "null"]
         state:
           type: ["string", "null"]
+        district:
+          type: ["string", "null"]
         country:
+          type: ["string", "null"]
+        pincode:
           type: ["string", "null"]
         height:
           type: ["string", "null"]
+        weight:
+          type: ["string", "null"]
         education:
           type: ["string", "null"]
+        collegeName:
+          type: ["string", "null"]
         occupation:
+          type: ["string", "null"]
+        companyName:
           type: ["string", "null"]
         annualIncome:
           type: ["string", "null"]
         maritalStatus:
           type: ["string", "null"]
+        motherTongue:
+          type: ["string", "null"]
         diet:
+          type: ["string", "null"]
+        smoking:
+          type: ["string", "null"]
+        drinking:
+          type: ["string", "null"]
+        hobbies:
           type: ["string", "null"]
         profilePhoto:
           type: ["string", "null"]
         isEmailVerified:
           type: boolean
         isPremium:
+          type: boolean
+        registrationStep:
+          type: integer
+        isProfileComplete:
           type: boolean
         createdAt:
           type: string

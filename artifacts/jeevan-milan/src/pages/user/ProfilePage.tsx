@@ -94,7 +94,7 @@ export default function ProfilePage() {
         toast({
           variant: "destructive",
           title: "Update Failed",
-          description: error?.data?.error || "Could not update profile.",
+          description: (error as any)?.data?.error || "Could not update profile.",
         });
       }
     });

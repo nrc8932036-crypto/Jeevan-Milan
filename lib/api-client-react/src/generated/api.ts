@@ -153,7 +153,7 @@ export const getRegisterUserUrl = () => {
 }
 
 /**
- * @summary Register a new user
+ * @summary Register a new user (Step 1 of wizard)
  */
 export const registerUser = async (registerInput: RegisterInput, options?: RequestInit): Promise<AuthResponse> => {
 
@@ -201,7 +201,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type RegisterUserMutationError = ErrorType<ErrorResponse>
 
     /**
- * @summary Register a new user
+ * @summary Register a new user (Step 1 of wizard)
  */
 export const useRegisterUser = <TError = ErrorType<ErrorResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof registerUser>>, TError,{data: BodyType<RegisterInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
@@ -650,7 +650,7 @@ export const getUpdateMyProfileUrl = () => {
 }
 
 /**
- * @summary Update current user profile
+ * @summary Update current user profile (used by registration wizard steps)
  */
 export const updateMyProfile = async (profileUpdate: ProfileUpdate, options?: RequestInit): Promise<UserProfile> => {
 
@@ -698,7 +698,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type UpdateMyProfileMutationError = ErrorType<unknown>
 
     /**
- * @summary Update current user profile
+ * @summary Update current user profile (used by registration wizard steps)
  */
 export const useUpdateMyProfile = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateMyProfile>>, TError,{data: BodyType<ProfileUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
