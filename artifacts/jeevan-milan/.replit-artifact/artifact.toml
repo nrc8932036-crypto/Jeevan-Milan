@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Jeevan Milan"
+version = "1.0.0"
+id = "artifacts/jeevan-milan"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23257
+
+[services.development]
+run = "pnpm --filter @workspace/jeevan-milan run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/jeevan-milan", "run", "build" ]
+publicDir = "artifacts/jeevan-milan/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23257"
+BASE_PATH = "/"
