@@ -1,0 +1,19 @@
+<svg width="192" height="192" viewBox="0 0 192 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e91e8c"/>
+      <stop offset="100%" stop-color="#6a0036"/>
+    </linearGradient>
+    <linearGradient id="hg" x1="48" y1="56" x2="148" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fce4ec"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="url(#bg)"/>
+  <circle cx="96" cy="96" r="82" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <path d="M96 148 C94 145 46 118 46 84 C46 68 58 57 72 57 C82 57 90 63 96 72 C102 63 110 57 120 57 C134 57 146 68 146 84 C146 118 98 145 96 148Z" fill="url(#hg)"/>
+  <path d="M96 130 C95 128 68 114 68 98 C68 90 74 86 81 86 C87 86 92 90 96 95 C100 90 105 86 111 86 C118 86 124 90 124 98 C124 114 97 128 96 130Z" fill="#c2185b" fill-opacity="0.22"/>
+  <circle cx="96" cy="162" r="4" fill="rgba(255,255,255,0.5)"/>
+  <circle cx="84" cy="164" r="2.5" fill="rgba(255,255,255,0.3)"/>
+  <circle cx="108" cy="164" r="2.5" fill="rgba(255,255,255,0.3)"/>
+</svg>

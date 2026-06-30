@@ -1,3 +1,29 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e91e8c"/>
+      <stop offset="100%" stop-color="#6a0036"/>
+    </linearGradient>
+    <linearGradient id="hg" x1="140" y1="155" x2="380" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fce4ec"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="6" stdDeviation="16" flood-color="rgba(0,0,0,0.35)"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="224" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="2"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="2"/>
+  <ellipse cx="148" cy="158" rx="28" ry="52" fill="rgba(255,255,255,0.09)" transform="rotate(-42 148 158)"/>
+  <ellipse cx="364" cy="158" rx="28" ry="52" fill="rgba(255,255,255,0.09)" transform="rotate(42 364 158)"/>
+  <ellipse cx="100" cy="260" rx="22" ry="42" fill="rgba(255,255,255,0.06)" transform="rotate(-10 100 260)"/>
+  <ellipse cx="412" cy="260" rx="22" ry="42" fill="rgba(255,255,255,0.06)" transform="rotate(10 412 260)"/>
+  <path d="M256 392 C252 388 124 310 124 222 C124 180 152 152 190 152 C216 152 238 166 256 188 C274 166 296 152 322 152 C360 152 388 180 388 222 C388 310 260 388 256 392Z" fill="url(#hg)" filter="url(#shadow)"/>
+  <path d="M256 352 C254 350 184 308 184 264 C184 244 198 230 216 230 C232 230 244 238 256 250 C268 238 280 230 296 230 C314 230 328 244 328 264 C328 308 258 350 256 352Z" fill="#c2185b" fill-opacity="0.22"/>
+  <circle cx="256" cy="430" r="7" fill="rgba(255,255,255,0.55)"/>
+  <circle cx="234" cy="432" r="5" fill="rgba(255,255,255,0.32)"/>
+  <circle cx="278" cy="432" r="5" fill="rgba(255,255,255,0.32)"/>
+  <circle cx="214" cy="438" r="3.5" fill="rgba(255,255,255,0.18)"/>
+  <circle cx="298" cy="438" r="3.5" fill="rgba(255,255,255,0.18)"/>
 </svg>

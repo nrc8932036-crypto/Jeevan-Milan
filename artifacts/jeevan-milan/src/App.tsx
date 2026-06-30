@@ -60,14 +60,10 @@ function Router() {
       <Route path="/dashboard">
         {() => <ProtectedRoute component={DashboardPage} />}
       </Route>
-      <Route path="/search">
-        {() => <ProtectedRoute component={SearchPage} />}
-      </Route>
+      <Route path="/search" component={SearchPage} />
+      <Route path="/profile/:id" component={PublicProfilePage} />
       <Route path="/profile">
         {() => <ProtectedRoute component={ProfilePage} />}
-      </Route>
-      <Route path="/profile/:id">
-        {() => <ProtectedRoute component={PublicProfilePage} />}
       </Route>
 
       <Route component={NotFound} />

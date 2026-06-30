@@ -1,0 +1,26 @@
+{
+  "name": "Jeevan Milan — Indian Matrimonial",
+  "short_name": "Jeevan Milan",
+  "description": "Premium Indian Matrimonial — जीवन साथी मिले. Find your perfect life partner with grace, trust and tradition.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#c2185b",
+  "background_color": "#fff8f5",
+  "categories": ["lifestyle", "social"],
+  "lang": "hi-IN",
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
