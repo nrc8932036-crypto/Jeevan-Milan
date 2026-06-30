@@ -182,8 +182,13 @@ router.get("/search", async (req: Request, res: Response) => {
 
   const offset = (page - 1) * limit;
 
+  conditions.push(eq(usersTable.isProfileComplete, true));
+
   const [profiles, countResult] = await Promise.all([
-    db.select().from(usersTable).where(and(...conditions)).limit(limit).offset(offset),
+    db.select().from(usersTable)
+      .where(and(...conditions))
+      .orderBy(sql`profile_photo NULLS LAST`, usersTable.createdAt)
+      .limit(limit).offset(offset),
     db.select({ count: sql<number>`count(*)::int` }).from(usersTable).where(and(...conditions)),
   ]);
 
